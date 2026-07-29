@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------------
+# WiFi Extender — Python dependencies (Python 3.12+)
+# ---------------------------------------------------------------------------
+# Install with:  pip install -r requirements.txt
+# ---------------------------------------------------------------------------
+
+# GUI framework
+PyQt6>=6.6
+
+# Live bandwidth graphing (depends on numpy, which is pulled in automatically)
+pyqtgraph>=0.13
+
+# Cross-platform adapter / IO-counter enumeration
+psutil>=5.9
+
+# Wi-Fi credential QR codes (pulls in Pillow for image rendering)
+qrcode[pil]>=7.4
+
+# ---------------------------------------------------------------------------
+# Windows-only extras (ignored/skipped on other platforms).
+#   - pywin32 : COM access for Internet Connection Sharing (HNetCfg).
+#   - winsdk  : WinRT projection for the Mobile Hotspot tethering API.
+#               (The old 'winrt' name is not published on PyPI; 'winsdk' is the
+#                maintained package and ships wheels for Python 3.8-3.11.)
+#
+# Note: winsdk currently has no wheels for Python 3.12+. On 3.12+, install the
+# newer split projection instead:
+#     pip install winrt-Windows.Networking.Connectivity \
+#                 winrt-Windows.Networking.NetworkOperators
+# The application imports whichever projection is available and, if neither is
+# present, transparently falls back to the netsh hosted-network path.
+# ---------------------------------------------------------------------------
+pywin32>=306 ; sys_platform == "win32"
+# winsdk only ships pre-release wheels (latest: 1.0.0b10). Referencing the beta
+# in the specifier is what makes pip willing to install it.
+winsdk>=1.0.0b10 ; sys_platform == "win32" and python_version < "3.12"
